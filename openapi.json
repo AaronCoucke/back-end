@@ -1,0 +1,1200 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api": {
+      "get": {
+        "operationId": "AppController_getHello",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "App"
+        ]
+      }
+    },
+    "/api/health/ping": {
+      "get": {
+        "operationId": "HealthController_ping",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/api/sets/{id}": {
+      "get": {
+        "operationId": "SetController_getSetById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get set volgens ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - je moet ingelogd zijn"
+          },
+          "404": {
+            "description": "Set niet gevonden"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "sets"
+        ]
+      },
+      "delete": {
+        "operationId": "SetController_deleteById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Delete set"
+          },
+          "401": {
+            "description": "Unauthorized - you need to be signed in"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "sets"
+        ]
+      }
+    },
+    "/api/sets": {
+      "post": {
+        "operationId": "SetController_createSet",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSetRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Create set",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ongeldige invoerdata"
+          },
+          "401": {
+            "description": "Unauthorized - you need to be signed in"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "sets"
+        ]
+      }
+    },
+    "/api/user": {
+      "post": {
+        "operationId": "UserController_registerUser",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterUserRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Register user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      },
+      "get": {
+        "operationId": "UserController_getAllUsers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Get alle users",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserListResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/api/user/login": {
+      "post": {
+        "operationId": "UserController_signIn",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/api/user/{id}": {
+      "get": {
+        "operationId": "UserController_getUserById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "User ID of \"me\"",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "example": 1
+                },
+                {
+                  "type": "string",
+                  "example": "me"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get user volgens ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "User niet gevonden"
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      },
+      "delete": {
+        "operationId": "UserController_deleteUserById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "User ID of \"me\"",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "example": 1
+                },
+                {
+                  "type": "string",
+                  "example": "me"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Delete user"
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/api/user/{id}/sets": {
+      "get": {
+        "operationId": "UserController_getSets",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "User ID of \"me\"",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "example": 1
+                },
+                {
+                  "type": "string",
+                  "example": "me"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get sets van user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SetListResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/api/user/{id}/sets/{setId}": {
+      "post": {
+        "operationId": "UserController_addSet",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "User ID of \"me\"",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "example": 1
+                },
+                {
+                  "type": "string",
+                  "example": "me"
+                }
+              ]
+            }
+          },
+          {
+            "name": "setId",
+            "required": true,
+            "in": "path",
+            "description": "Set ID",
+            "schema": {
+              "type": "number",
+              "example": 42
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Voeg set toe aan user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/boolean"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      },
+      "delete": {
+        "operationId": "UserController_removeSet",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "User ID of \"me\"",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "example": 1
+                },
+                {
+                  "type": "string",
+                  "example": "me"
+                }
+              ]
+            }
+          },
+          {
+            "name": "setId",
+            "required": true,
+            "in": "path",
+            "description": "Set ID",
+            "schema": {
+              "type": "number",
+              "example": 42
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Delete set van user"
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/api/user/{id}/wishlist": {
+      "get": {
+        "operationId": "UserController_getWishlist",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "User ID of \"me\"",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "example": 1
+                },
+                {
+                  "type": "string",
+                  "example": "me"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get wishlist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SetListResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      },
+      "delete": {
+        "operationId": "UserController_clearWishlist",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "User ID of \"me\"",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "example": 1
+                },
+                {
+                  "type": "string",
+                  "example": "me"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Clear wishlist"
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/api/user/{id}/wishlist/{setId}": {
+      "post": {
+        "operationId": "UserController_addToWishlist",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "User ID of \"me\"",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "example": 1
+                },
+                {
+                  "type": "string",
+                  "example": "me"
+                }
+              ]
+            }
+          },
+          {
+            "name": "setId",
+            "required": true,
+            "in": "path",
+            "description": "Set ID",
+            "schema": {
+              "type": "number",
+              "example": 42
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Add set to wishlist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      },
+      "delete": {
+        "operationId": "UserController_removeFromWishlist",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "User ID of \"me\"",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "example": 1
+                },
+                {
+                  "type": "string",
+                  "example": "me"
+                }
+              ]
+            }
+          },
+          {
+            "name": "setId",
+            "required": true,
+            "in": "path",
+            "description": "Set ID",
+            "schema": {
+              "type": "number",
+              "example": 42
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Remove set from wishlist"
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/api/user/{id}/custom-sets": {
+      "get": {
+        "operationId": "UserController_getCustomSets",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get custom sets",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CustomSetResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      },
+      "post": {
+        "operationId": "UserController_createCustomSet",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "User ID of \"me\"",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "example": 1
+                },
+                {
+                  "type": "string",
+                  "example": "me"
+                }
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSetRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Create custom set",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateSetRequestDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/api/user/{id}/custom-sets/{setId}": {
+      "patch": {
+        "operationId": "UserController_updateCustomSet",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "User ID of \"me\"",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "example": 1
+                },
+                {
+                  "type": "string",
+                  "example": "me"
+                }
+              ]
+            }
+          },
+          {
+            "name": "setId",
+            "required": true,
+            "in": "path",
+            "description": "Set ID",
+            "schema": {
+              "type": "number",
+              "example": 42
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSetRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update custom set",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateSetRequestDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      },
+      "delete": {
+        "operationId": "UserController_deleteCustomSet",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "User ID of \"me\"",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "example": 1
+                },
+                {
+                  "type": "string",
+                  "example": "me"
+                }
+              ]
+            }
+          },
+          {
+            "name": "setId",
+            "required": true,
+            "in": "path",
+            "description": "Set ID",
+            "schema": {
+              "type": "number",
+              "example": 42
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Delete custom set"
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/api/sessions": {
+      "post": {
+        "operationId": "SessionController_signIn",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data"
+          },
+          "401": {
+            "description": "Invalid credentials"
+          }
+        },
+        "tags": [
+          "Sessions"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Lego-Collection",
+    "description": "The Lego-Collection API application",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "CategorieResponseDto": {
+        "type": "object",
+        "properties": {
+          "categorieId": {
+            "type": "number",
+            "example": 1
+          },
+          "categorieNaam": {
+            "type": "string",
+            "example": "Sci-Fi"
+          }
+        },
+        "required": [
+          "categorieId",
+          "categorieNaam"
+        ]
+      },
+      "OnderdeelResponseDto": {
+        "type": "object",
+        "properties": {
+          "onderdeelId": {
+            "type": "number",
+            "example": 1
+          },
+          "onderdeelCode": {
+            "type": "string",
+            "example": "XW-12"
+          },
+          "onderdeelKleur": {
+            "type": "string",
+            "example": "Rood"
+          }
+        },
+        "required": [
+          "onderdeelId",
+          "onderdeelCode",
+          "onderdeelKleur"
+        ]
+      },
+      "SetResponseDto": {
+        "type": "object",
+        "properties": {
+          "setId": {
+            "type": "number",
+            "example": 1
+          },
+          "naam": {
+            "type": "string",
+            "example": "LEGO Millennium Falcon"
+          },
+          "aantalStukken": {
+            "type": "number",
+            "example": 450
+          },
+          "isOfficieleSet": {
+            "type": "boolean",
+            "example": true
+          },
+          "userID_opt": {
+            "type": "object",
+            "nullable": true
+          },
+          "omschrijvingOpt": {
+            "type": "object",
+            "nullable": true
+          },
+          "setCode_opt": {
+            "type": "object",
+            "nullable": true
+          },
+          "rating_opt": {
+            "type": "object",
+            "nullable": true
+          },
+          "categorie_opt": {
+            "type": "object",
+            "nullable": true
+          },
+          "leeftijdsCategorie_opt": {
+            "type": "object",
+            "nullable": true
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategorieResponseDto"
+            }
+          },
+          "onderdelen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OnderdeelResponseDto"
+            }
+          }
+        },
+        "required": [
+          "setId",
+          "naam",
+          "aantalStukken",
+          "isOfficieleSet",
+          "userID_opt",
+          "omschrijvingOpt",
+          "setCode_opt",
+          "rating_opt",
+          "categorie_opt",
+          "leeftijdsCategorie_opt",
+          "categories",
+          "onderdelen"
+        ]
+      },
+      "SetListResponseDto": {
+        "type": "object",
+        "properties": {
+          "users": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SetResponseDto"
+            }
+          }
+        },
+        "required": [
+          "users"
+        ]
+      },
+      "CreateSetRequestDto": {
+        "type": "object",
+        "properties": {
+          "naam": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "rating": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "isOfficieleSet": {
+            "type": "boolean"
+          },
+          "setCode": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "categorie": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "leeftijdsCategorie": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "omschrijving": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "naam",
+          "rating",
+          "isOfficieleSet",
+          "setCode",
+          "rating",
+          "categorie",
+          "leeftijdsCategorie",
+          "userId",
+          "omschrijving"
+        ]
+      },
+      "RegisterUserRequestDto": {
+        "type": "object",
+        "properties": {
+          "voorNaam": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "achterNaam": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "password": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "voorNaam",
+          "achterNaam",
+          "email",
+          "password"
+        ]
+      },
+      "LoginResponseDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "JWT token for authentication"
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "LoginRequestDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@email.com"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "UserResponseDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "number",
+            "example": 1,
+            "description": "ID van de gebruiker"
+          },
+          "voorNaam": {
+            "type": "string",
+            "example": "Jan",
+            "description": "Voornaam van de gebruiker"
+          },
+          "achterNaam": {
+            "type": "string",
+            "example": "Peeters",
+            "description": "Achternaam van de gebruiker"
+          },
+          "email": {
+            "type": "string",
+            "example": "jan@example.com",
+            "description": "Email van de gebruiker"
+          }
+        },
+        "required": [
+          "userId",
+          "voorNaam",
+          "achterNaam",
+          "email"
+        ]
+      },
+      "UserListResponseDto": {
+        "type": "object",
+        "properties": {
+          "users": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserResponseDto"
+            }
+          }
+        },
+        "required": [
+          "users"
+        ]
+      },
+      "boolean": {
+        "type": "object",
+        "properties": {}
+      },
+      "CustomSetResponseDto": {
+        "type": "object",
+        "properties": {
+          "setId": {
+            "type": "number"
+          },
+          "naam": {
+            "type": "string"
+          },
+          "aantalStukken": {
+            "type": "number"
+          },
+          "isOfficieleSet": {
+            "type": "boolean"
+          },
+          "userIdOpt": {
+            "type": "object",
+            "nullable": true
+          },
+          "omschrijvingOpt": {
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "required": [
+          "setId",
+          "naam",
+          "aantalStukken",
+          "isOfficieleSet",
+          "userIdOpt",
+          "omschrijvingOpt"
+        ]
+      },
+      "UpdateSetRequestDto": {
+        "type": "object",
+        "properties": {
+          "naam": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "rating": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "isOfficieleSet": {
+            "type": "boolean"
+          },
+          "setCode": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "categorie": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "leeftijdsCategorie": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "omschrijving": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "naam",
+          "rating",
+          "isOfficieleSet",
+          "setCode",
+          "rating",
+          "categorie",
+          "leeftijdsCategorie",
+          "userId",
+          "omschrijving"
+        ]
+      }
+    }
+  }
+}

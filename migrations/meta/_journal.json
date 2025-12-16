@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1762699489809,
+      "tag": "0000_clumsy_roxanne_simpson",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1765183331933,
+      "tag": "0001_flashy_ronan",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1765715758073,
+      "tag": "0002_bitter_omega_red",
+      "breakpoints": true
+    }
+  ]
+}
